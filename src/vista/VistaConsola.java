@@ -1,4 +1,4 @@
-package Vista;
+package vista;
 
 import java.util.Scanner;
 
@@ -41,6 +41,11 @@ public class VistaConsola {
         return aukera;
     }
 
+    /**
+     * Pregunta genérica de un dato de tipo texto.
+     * @param nombreCampo -> nombre del dato por el que se pregunta
+     * @return -> texto devuelto.
+     */
     public String leerTexto(String nombreCampo) {
         String texto;
         System.out.print(nombreCampo + ": ");
@@ -50,6 +55,25 @@ public class VistaConsola {
         return texto;
     }
 
+    /**
+     * @param nombreCampo -> nombre del campo a preguntar
+     * @param maxCaracteres ->limite maximo de caracteres a utilizar
+     * @return String con la cadena con los límites validados
+     */
+    public String leerTextoRestriccion( String nombreCampo, int maxCaracteres){
+        String texto;
+
+        texto = leerTexto(nombreCampo);
+        texto = texto.substring(0, maxCaracteres);
+
+        return texto;
+    }
+
+    /**
+     * Leer un numero desde teclado, utilizando el nombreCampo como texto para la pregunta.
+     * @param nombreCampo
+     * @return
+     */
     public int leerNumero(String nombreCampo) {
         int numero;
         System.out.print(nombreCampo + ": ");
@@ -57,4 +81,16 @@ public class VistaConsola {
 
         return numero;
     }
+
+    public int leerNumeroRestriccion(String nombreCampo, int min, int max){
+        int numero;
+        do {
+            System.out.print("El numero debe estar entre " + min + " y " + max);
+            numero = leerNumero(nombreCampo);
+        }while (numero <= min || numero >= max);
+
+        return numero;
+    }
+
+
 }

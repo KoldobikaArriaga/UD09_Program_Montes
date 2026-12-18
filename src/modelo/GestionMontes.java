@@ -1,17 +1,24 @@
-package Modelo;
+package modelo;
 
 import java.io.*;
 import java.util.ArrayList;
 
+import static java.lang.String.format;
+
 public class GestionMontes {
 
-    public final String FORMATO_CABECERA = "%50s | %50s | %4d | %50s | %50s\n------------------------------------------------------------------\n";
-    public final String FORMATO_LINEA = "%50s | %50s | %4d | %50s | %50s \nRuta: €150s\n";
+    public final String FORMATO_CABECERA = "%-50s | %-50s | %-6s | %-50s | %-50s\n" + "------------------------------------------------------------------\n";
+    public final String FORMATO_LINEA = "%-50s | %-50s | %6d | %-50s | %-50s \nRuta: %-150s\n";
 
     private final String SEPARADOR = ":";
     private final String SEPARADOR_REGISTRO = "----------------";
 
     private ArrayList<Monte> lstMontes;
+
+    // Constructor
+    public GestionMontes() {
+        this.lstMontes = new ArrayList<>();
+    }
 
     /**
      * Añadir monte
@@ -35,7 +42,7 @@ public class GestionMontes {
 
         listaMontes = String.format(FORMATO_CABECERA,
                 "Nombre",
-                "Territorio Historico",
+                "Territorio Histórico",
                 "Altura",
                 "Coordenadas",
                 "Macizo");
@@ -68,7 +75,7 @@ public class GestionMontes {
         boolean bNoExiste = false;
         Monte monteBuscado = null;
 
-        while (!bEncontrado || !bNoExiste) {
+        while (!bEncontrado && !bNoExiste) {
             for (int i = 0; i < lstMontes.size(); i++) {
                 Monte mendia = lstMontes.get(i);
                 if (nombre.equals(mendia.getNombre())) {
@@ -123,38 +130,44 @@ public class GestionMontes {
      */
     public ArrayList<Monte> cargarMontesFichero(String ruta) {
         String linea = "";
+        String tempNombre="", tempProvincia="", tempCoordenadas="", tempMacizo="", tempRuta="";
+        int tempAltura=0;
+
         File fMontes = new File(ruta);
         FileReader frMontes = null;
         try {
             frMontes = new FileReader(fMontes);
             BufferedReader brMontes = new BufferedReader(frMontes);
 
-            lstMontes.clear();
+            if(lstMontes != null){
+                lstMontes.clear();
+            }
 
             while ((linea = brMontes.readLine()) != null) {
+
                 String[] lineaMonte = linea.split(SEPARADOR);
-                Monte tempMonte = new Monte();
+
                 switch (lineaMonte[0]) {
                     case "Nombre":
-                        tempMonte.setNombre(lineaMonte[1]);
+                        tempNombre = lineaMonte[1];
                         break;
                     case "Provincia":
-                        tempMonte.setProvincia(lineaMonte[1]);
+                        tempProvincia = lineaMonte[1];
                         break;
                     case "Altura":
-                        tempMonte.setAltura(lineaMonte[1]);
+                        tempAltura = Integer.parseInt(lineaMonte[1]);
                         break;
                     case "Coordenadas":
-                        tempMonte.setCoordenadas(lineaMonte[1]);
+                        tempCoordenadas = lineaMonte[1];
                         break;
                     case "Macizo":
-                        tempMonte.setMacizo(lineaMonte[1]);
+                        tempMacizo = lineaMonte[1];
                         break;
                     case "Ruta":
-                        tempMonte.setRuta(lineaMonte[1]);
+                        tempRuta = lineaMonte[1];
                         break;
                     case SEPARADOR_REGISTRO:
-                        lstMontes.add(tempMonte);
+                        lstMontes.add( new Monte(tempNombre, tempProvincia, tempAltura, tempCoordenadas, tempMacizo, tempRuta));
                         break;
                 } // switch
             } // while
