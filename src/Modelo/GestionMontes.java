@@ -1,32 +1,192 @@
 package Modelo;
 
+import java.io.*;
 import java.util.ArrayList;
 
 public class GestionMontes {
 
-	private ArrayList<Monte> lstMontes;
+    public final String FORMATO_CABECERA = "%50s | %50s | %4d | %50s | %50s\n------------------------------------------------------------------\n";
+    public final String FORMATO_LINEA = "%50s | %50s | %4d | %50s | %50s \nRuta: €150s\n";
+
+    private final String SEPARADOR = ":";
+    private final String SEPARADOR_REGISTRO = "----------------";
+
+    private ArrayList<Monte> lstMontes;
+
+    /**
+     * Añadir monte
+     *
+     * @param mendiBerria objeto Monte a añadir a la lista de montes
+     * @return boolean. True si se ha añadido correctamente , False si no se ha añadido correctamente
+     */
+    public boolean gehituMendia(Monte mendiBerria) {
+        return lstMontes.add(mendiBerria);
+    }
+
+    /**
+     * Mostrar montes
+     *
+     * @return una cadena de texto con los montes a mostrar
+     * @author infkarriaga
+     */
+    public String mostrarMontes() {
+        // vamos a contruir una lista montes con cabecera etc
+        String listaMontes = "";
+
+        listaMontes = String.format(FORMATO_CABECERA,
+                "Nombre",
+                "Territorio Historico",
+                "Altura",
+                "Coordenadas",
+                "Macizo");
+
+        // Ahora recorremos la lista e imprimimos cada elemento
+        for (int i = 0; i < lstMontes.size(); i++) {
+            Monte mendia = lstMontes.get(i);
+
+            listaMontes = listaMontes.concat(String.format(FORMATO_LINEA,
+                    mendia.getNombre(),
+                    mendia.getProvincia(),
+                    mendia.getAltura(),
+                    mendia.getCoordenadas(),
+                    mendia.getMacizo(),
+                    mendia.getRuta()));
+        }
+
+        return listaMontes;
+    }
+
+    /**
+     * Mostrar monte por nombre
+     *
+     * @param nombre
+     * @return Monte si se ha encontrado un monte con ese nombre. Null si no se ha encontrado.
+     * @author infkarraiga
+     */
+    public Monte mostrarMonte(String nombre) {
+        boolean bEncontrado = false;
+        boolean bNoExiste = false;
+        Monte monteBuscado = null;
+
+        while (!bEncontrado || !bNoExiste) {
+            for (int i = 0; i < lstMontes.size(); i++) {
+                Monte mendia = lstMontes.get(i);
+                if (nombre.equals(mendia.getNombre())) {
+                    bEncontrado = true;
+                    monteBuscado = mendia;
+                }
+            }
+
+            // Si salgo del bucle y no lo he encontrado entonces No Existe.
+            if (!bEncontrado) {
+                bNoExiste = true;
+            }
+        }
+
+        return monteBuscado;
+    }
+
+    // Eliminar monte
+
+    /**
+     * Eliminar un monte de la lista, utilizando su nombre.
+     *
+     * @param nombre String con el nombre del monte a eliminar
+     * @return boolean -> true si se ha podido borrar, false si no se ha podido borrar
+     * @author infkarriaga
+     */
+    public boolean eliminarMonte(String nombre) {
+        boolean bEliminado = false;
+
+        // Recorro la lista, si lo encuentro lo borro y envío un true.
+        for (int i = 0; i < lstMontes.size(); i++) {
+            Monte mendia = lstMontes.get(i);
+
+            if (nombre.equals(mendia.getNombre())) {
+                lstMontes.remove(i);
+                bEliminado = true;
+            }
+        }
+
+        return bEliminado;
+    }
 
 
-	
-	// Añadir monte
-	// Mostrar monte
-	// Mostrar monte por nombre
-	// Eliminar monte
-	
-	// Utilizar el Fichero para cargar los montes
-	
-	/**
-	 * @return the lstMontes
-	 */
-	public ArrayList<Monte> getLstMontes() {
-		return lstMontes;
-	}
+    //
 
-	/**
-	 * @param lstMontes the lstMontes to set
-	 */
-	public void setLstMontes(ArrayList<Monte> lstMontes) {
-		this.lstMontes = lstMontes;
-	}	
-	
+    /**
+     * Caraga la lista de montes desde el Fichero, pero elimina toda la lista de Montes (usado antes de cargar la lista desde BBDD o fichero
+     * y despues los carga.
+     *
+     * @return ArrayList<Monte> lista de montes vacia y lista para ser cargada
+     * @author infkarriaga
+     */
+    public ArrayList<Monte> cargarMontesFichero(String ruta) {
+        String linea = "";
+        File fMontes = new File(ruta);
+        FileReader frMontes = null;
+        try {
+            frMontes = new FileReader(fMontes);
+            BufferedReader brMontes = new BufferedReader(frMontes);
+
+            lstMontes.clear();
+
+            while ((linea = brMontes.readLine()) != null) {
+                String[] lineaMonte = linea.split(SEPARADOR);
+                Monte tempMonte = new Monte();
+                switch (lineaMonte[0]) {
+                    case "Nombre":
+                        tempMonte.setNombre(lineaMonte[1]);
+                        break;
+                    case "Provincia":
+                        tempMonte.setProvincia(lineaMonte[1]);
+                        break;
+                    case "Altura":
+                        tempMonte.setAltura(lineaMonte[1]);
+                        break;
+                    case "Coordenadas":
+                        tempMonte.setCoordenadas(lineaMonte[1]);
+                        break;
+                    case "Macizo":
+                        tempMonte.setMacizo(lineaMonte[1]);
+                        break;
+                    case "Ruta":
+                        tempMonte.setRuta(lineaMonte[1]);
+                        break;
+                    case SEPARADOR_REGISTRO:
+                        lstMontes.add(tempMonte);
+                        break;
+                } // switch
+            } // while
+
+            // Cierro ficheros
+            brMontes.close();
+            frMontes.close();
+
+        } catch (FileNotFoundException e) {
+            System.out.println("Error: Fichero no encontrado: " + ruta);
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            System.out.println("Error: Fichero no encontrado: " + ruta);
+            throw new RuntimeException(e);
+        }
+
+        // Devuelvo la nueva lista de montes cargada desde el fichero de texto.
+        return lstMontes;
+    }
+
+    /**
+     * @return the lstMontes
+     */
+    public ArrayList<Monte> getLstMontes() {
+        return lstMontes;
+    }
+
+    /**
+     * @param lstMontes the lstMontes to set
+     */
+    public void setLstMontes(ArrayList<Monte> lstMontes) {
+        this.lstMontes = lstMontes;
+    }
+
 }
