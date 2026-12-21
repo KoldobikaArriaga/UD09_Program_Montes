@@ -60,6 +60,7 @@ public class GestorBBDD {
                 monte.setProvincia( rs.getString("Provincia"));
                 monte.setAltura(rs.getInt("Altura"));
                 monte.setCoordenadas( rs.getString("Coordenadas") );
+                monte.setMacizo( rs.getString("Macizo"));
                 monte.setRuta(rs.getString("Ruta"));
 
                 lstMontes.add(monte);
@@ -89,14 +90,18 @@ public class GestorBBDD {
             stBorrar.executeUpdate(SQL_borrar);
             stBorrar.close();
 
+            // INsertamos ahora uno a uno todos los montes que hay en la Lista
             PreparedStatement psInsertar = conexion.prepareStatement( SQL_insertar);
             for( int i = 0; i < lstMontes.size(); i++ ) {
-                psInsertar.setString(1,lstMontes.get(i).getNombre());
+                // Preparo el statement con la INSERT
+            	psInsertar.setString(1,lstMontes.get(i).getNombre());
                 psInsertar.setString(2,lstMontes.get(i).getProvincia());
                 psInsertar.setInt(3,lstMontes.get(i).getAltura());
-                psInsertar.setString(4,lstMontes.get(i).getRuta());
-                psInsertar.setString(5,lstMontes.get(i).getCoordenadas());
+                psInsertar.setString(4,lstMontes.get(i).getCoordenadas());
+                psInsertar.setString(5,lstMontes.get(i).getMacizo());
                 psInsertar.setString(6,lstMontes.get(i).getRuta());
+                
+                // Ejecuto la Inserción
                 psInsertar.executeUpdate();
             }
 

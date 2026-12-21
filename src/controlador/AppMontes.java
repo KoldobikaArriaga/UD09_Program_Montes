@@ -75,7 +75,7 @@ public class AppMontes {
      */
     private static void ezabatuMonte() {
 
-        if (gestionMontes.eliminarMonte(pantalla.leerTexto("Monte a eliminar"))) {
+        if (gestionMontes.eliminarMonte( pantalla.leerTexto("Monte a eliminar"))) {
             System.out.println("Monte eliminado");
         } else {
             System.out.println("Monte no eliminado");
@@ -104,13 +104,20 @@ public class AppMontes {
     private static void anadir_monte() {
         Monte mendia = new Monte();
 
-        // Falta la validación
-        mendia.setNombre(pantalla.leerTextoRestriccion("Nombre del monte", 50));
-        mendia.setProvincia(pantalla.leerTextoRestriccion("Provincia", 50));
-        mendia.setAltura(pantalla.leerNumeroRestriccion("Altura del monte", 100, 2000));
-        mendia.setCoordenadas(pantalla.leerTextoRestriccion("Coordenadas del monte", 50));
-        mendia.setMacizo(pantalla.leerTextoRestriccion("Macizo del monte", 50));
-        mendia.setRuta(pantalla.leerTextoRestriccion("Ruta del monte", 150));
+        // Pedimos por pantalla los campos y los metemos en el monte "mendia".
+        String nuevoNombre = pantalla.leerTextoRestriccion("Nombre del monte", 50); 
+        mendia.setNombre( nuevoNombre);
+        
+        mendia.setProvincia(
+        		pantalla.leerTextoRestriccion("Provincia", 50));
+        mendia.setAltura(
+        		pantalla.leerNumeroRestriccion("Altura del monte", 100, 2000));
+        mendia.setCoordenadas(
+        		pantalla.leerTextoRestriccion("Coordenadas del monte", 50));
+        mendia.setMacizo(
+        		pantalla.leerTextoRestriccion("Macizo del monte", 50));
+        mendia.setRuta(
+        		pantalla.leerTextoRestriccion("Ruta del monte", 150));
 
         gestionMontes.gehituMendia(mendia);
     }

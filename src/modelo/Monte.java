@@ -10,12 +10,12 @@ public class Monte {
 	private String coordenadas;
 	private String macizo;
 	private String ruta;
-	
+
 	// CONSTRUCTORES
 	public Monte() {
-		super();
+		
 	}
-	
+
 	public Monte(String nombre, String provincia, int altura, String coordenadas, String macizo, String ruta) {
 		this.nombre = nombre;
 		this.provincia = provincia;
@@ -135,10 +135,4 @@ public class Monte {
 				&& Objects.equals(provincia, other.provincia) && Objects.equals(ruta, other.ruta);
 	}
 
-
-	
-
-	
-
-	
 }

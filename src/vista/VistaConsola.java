@@ -64,7 +64,9 @@ public class VistaConsola {
         String texto;
 
         texto = leerTexto(nombreCampo);
-        texto = texto.substring(0, maxCaracteres);
+        if( texto.length() >= maxCaracteres) {
+        	texto = texto.substring(0, maxCaracteres);	
+        }
 
         return texto;
     }

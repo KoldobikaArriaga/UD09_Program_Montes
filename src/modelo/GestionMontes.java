@@ -3,7 +3,7 @@ package modelo;
 import java.io.*;
 import java.util.ArrayList;
 
-import static java.lang.String.format;
+//import static java.lang.String.format;
 
 public class GestionMontes {
 
@@ -139,6 +139,7 @@ public class GestionMontes {
             frMontes = new FileReader(fMontes);
             BufferedReader brMontes = new BufferedReader(frMontes);
 
+            // Vacio la lista, porque voy a cargarla toda de nuevo desde el fichero
             if(lstMontes != null){
                 lstMontes.clear();
             }
@@ -163,7 +164,7 @@ public class GestionMontes {
                     case "Macizo":
                         tempMacizo = lineaMonte[1];
                         break;
-                    case "Ruta":
+                    case "RutaHabitual":
                         tempRuta = lineaMonte[1];
                         break;
                     case SEPARADOR_REGISTRO:
