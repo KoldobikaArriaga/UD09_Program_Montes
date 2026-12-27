@@ -18,7 +18,7 @@ public class GestorBBDD {
 
     private Connection conexion;
 
-    // Constructor para mantener la conexión abierta
+    // Constructor para abrir y mantener la conexión abierta
     public GestorBBDD() {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
@@ -80,6 +80,7 @@ public class GestorBBDD {
     /**
      * Guardamos en la base de datos los montes que tenemos en la lista
      * @param lstMontes -> Lista de montes que insertaremos en la base de datos
+     * @author: infkarriaga
      */
     public void guardarMontes(ArrayList<Monte> lstMontes) {
 
