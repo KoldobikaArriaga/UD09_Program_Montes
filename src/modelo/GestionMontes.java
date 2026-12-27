@@ -5,6 +5,13 @@ import java.util.ArrayList;
 
 //import static java.lang.String.format;
 
+/*
+    Esta clase lleva la gestión de la Lista de Montes.
+    También he incluido las funciones relacionadas con la lecturas de los montes desde el fichero mendiak.txt
+
+    Utilizo formatos que he definido como constantes para dar el mismo aspecto a los listados que se imprimen
+*/
+
 public class GestionMontes {
 
     public final String FORMATO_CABECERA = "%-50s | %-50s | %-6s | %-50s | %-50s\n" + "------------------------------------------------------------------\n";
@@ -25,6 +32,7 @@ public class GestionMontes {
      *
      * @param mendiBerria objeto Monte a añadir a la lista de montes
      * @return boolean. True si se ha añadido correctamente , False si no se ha añadido correctamente
+     * @author: infkarriaga
      */
     public boolean gehituMendia(Monte mendiBerria) {
         return lstMontes.add(mendiBerria);
@@ -189,15 +197,17 @@ public class GestionMontes {
         return lstMontes;
     }
 
+    // GETters y SETters de la Lista de Montes ---------------------------------
+    
     /**
-     * @return the lstMontes
+     * @return devuelvo el objeto con el ArrayList que tiene la lista de montes: lstMontes
      */
     public ArrayList<Monte> getLstMontes() {
         return lstMontes;
     }
 
     /**
-     * @param lstMontes the lstMontes to set
+     * @param lstMontes es la lista de montes ha hacer set
      */
     public void setLstMontes(ArrayList<Monte> lstMontes) {
         this.lstMontes = lstMontes;
