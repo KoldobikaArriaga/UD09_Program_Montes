@@ -29,30 +29,40 @@ public class AppMontes {
                 case 1:
                     // Cargamos el fichero de mendiak.txt, utilizando el objeto sobre la Lista.
                     // Inicializamos la lista con el SETter y la lista que nos devuelve la carga de montes.
+                    // Podríamos haberlo hecho en un único paso, si el método cargarMontesFichero() ya asignara el objeto Lista en la clase, sin necesidad de hacer el SETter.
                     gestionMontes.setLstMontes(gestionMontes.cargarMontesFichero("src/Recursos/mendiak.txt"));
                     break;
                 case 2:
+                    // Llamamos a la base de datos para hacer la Select de todos los montes y crear una lista de montes
+                    // y ese resultado lo asignamos al objeto de gestión usando el SETter.
                     gestionMontes.setLstMontes(gestorBBDD.getTodosMontes());
                     break;
                 case 3:
+                    // Añadir un nuevo monte
                     anadir_monte();
                     break;
                 case 4:
+                    // Imprimir todos los montes, usando el método del objeto de Gestión de Montes.
                     System.out.println(gestionMontes.mostrarMontes());
                     break;
                 case 5:
+                    // Buscamos un monte
                     bilatuMonte();
                     break;
                 case 6:
+                    // Borramos un monte
                     ezabatuMonte();
                     break;
                 case 7:
+                    // Guardamos un monte en la Base de Datos
                     gordeMontes();
                     break;
                 case 0:
+                    // Salimos
                     System.out.println("Eskerrik asko! Hurrengorarte.");
                     break;
                 default:
+                    // Es muy torpe, se ha equivocado de opción.
                     System.out.println("Opción no permitida");
                     break;
             }
@@ -63,7 +73,7 @@ public class AppMontes {
     }
 
     /**
-     * Se guardan todos los montes que hay en Gestión de Montes, en la BBDD
+     * Se guardan todos los montes que hay en Gestión de Montes, en la BBDD.
      */
     private static void gordeMontes() {
 
@@ -80,14 +90,17 @@ public class AppMontes {
     private static void ezabatuMonte() {
 
         if (gestionMontes.eliminarMonte( pantalla.leerTexto("Monte a eliminar"))) {
-            System.out.println("Monte eliminado");
+            System.out.println("Monte eliminado.");
         } else {
-            System.out.println("Monte no eliminado");
+            System.out.println("Monte no eliminado o no encontrado.");
         }
     }
 
     /**
-     *
+     * Buacamos un monte cuyo nombre pedimos por teclado usando la clase vista de Pantalla.
+     * mostrarMonte lo busca y devuelve un objeto Monte si lo ha encontrado.
+     * Si lo ha encontrado, entonces lo imprime en pantalla con su método toString
+     * Si no lo ha encontrado, da el mensaje de que no existe.
      */
     private static void bilatuMonte() {
         String buscarMonte = pantalla.leerTexto("Monte a buscar");
@@ -103,7 +116,9 @@ public class AppMontes {
     }
 
     /**
-     * Función para preguntar por los datos e incluirlos en un objeto Monte
+     * Función para preguntar por los datos e incluirlos en un objeto Monte.
+     * Creamos el objeto Monte vacio y lo rellenamos con los SETters y los valores leidos por teclado desde la Pantalla.
+     * Finalmente incluido en la GestionMontes, en la Lista de Montes, este Monte creado.
      */
     private static void anadir_monte() {
         Monte mendia = new Monte();
