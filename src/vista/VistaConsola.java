@@ -45,6 +45,7 @@ public class VistaConsola {
      * Pregunta genérica de un dato de tipo texto.
      * @param nombreCampo -> nombre del dato por el que se pregunta
      * @return -> texto devuelto.
+     * @author: infkarriaga
      */
     public String leerTexto(String nombreCampo) {
         String texto;
@@ -59,6 +60,7 @@ public class VistaConsola {
      * @param nombreCampo -> nombre del campo a preguntar
      * @param maxCaracteres ->limite maximo de caracteres a utilizar
      * @return String con la cadena con los límites validados
+     * @author: infkarriaga
      */
     public String leerTextoRestriccion( String nombreCampo, int maxCaracteres){
         String texto;
@@ -75,6 +77,7 @@ public class VistaConsola {
      * Leer un numero desde teclado, utilizando el nombreCampo como texto para la pregunta.
      * @param nombreCampo
      * @return
+     * @author: infkarriaga
      */
     public int leerNumero(String nombreCampo) {
         int numero;
