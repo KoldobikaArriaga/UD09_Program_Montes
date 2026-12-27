@@ -1,5 +1,6 @@
 package controlador;
 
+// Como estamos en MVC, vamos a importar las clases que tenemos para el Modelo y la Vista, aqui en el Controlador.
 import modelo.GestionMontes;
 import modelo.GestorBBDD;
 import modelo.Monte;
@@ -13,7 +14,7 @@ public class AppMontes {
     private static GestorBBDD gestorBBDD;
 
     public static void main(String[] args) {
-        // TODO Auto-generated method stub
+        // Variables y objetos principales de la aplicación
         int aukera = 0;
 
         pantalla = new VistaConsola();
@@ -26,6 +27,8 @@ public class AppMontes {
             // Segun la opción hacemos una acción
             switch (aukera) {
                 case 1:
+                    // Cargamos el fichero de mendiak.txt, utilizando el objeto sobre la Lista.
+                    // Inicializamos la lista con el SETter y la lista que nos devuelve la carga de montes.
                     gestionMontes.setLstMontes(gestionMontes.cargarMontesFichero("src/Recursos/mendiak.txt"));
                     break;
                 case 2:
@@ -55,6 +58,7 @@ public class AppMontes {
             }
         } while (aukera != 0);
 
+        // Nunca olvidar el cerrar la conexión de la base de datos, que hemos abierto al crear este objeto.
         gestorBBDD.cerrarConexion();
     }
 
