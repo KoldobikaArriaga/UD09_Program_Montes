@@ -69,7 +69,10 @@ public class AppMontes {
         } while (aukera != 0);
 
         // Nunca olvidar el cerrar la conexión de la base de datos, que hemos abierto al crear este objeto.
+        // Y cerramos el objeto pantalla para cerrar el Scanner.
+        // Ambos métodos nos los hemos inventado nosotros para que no quede nada abierto.
         gestorBBDD.cerrarConexion();
+        pantalla.cerrar();
     }
 
     /**
